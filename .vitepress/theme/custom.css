@@ -233,6 +233,44 @@ body::after {
   color: var(--seal) !important;
 }
 
+/* 篇目前显示已读/未读，篇目后显示朱砂星标 */
+.VPSidebar .link .text[data-reading-status]::before {
+  content: attr(data-reading-status);
+  display: inline-grid;
+  box-sizing: border-box;
+  place-items: center;
+  width: 1.18em;
+  height: 1.18em;
+  margin-right: 0.38em;
+  border-radius: 50%;
+  color: var(--ink-3);
+  font-family: system-ui, sans-serif;
+  font-size: 0.88em;
+  font-weight: 700;
+  line-height: 1;
+  vertical-align: -0.08em;
+}
+
+.VPSidebar .link .text[data-reading-read='true']::before {
+  content: '✓';
+  background: var(--vp-c-success-1);
+  color: #fff;
+  font-size: 0.72em;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--vp-c-success-1) 30%, transparent);
+}
+
+.VPSidebar .link .text[data-reading-star]:not([data-reading-star=''])::after {
+  content: attr(data-reading-star);
+  display: inline-block;
+  margin-left: 0.42em;
+  color: var(--seal);
+  font-family: system-ui, sans-serif;
+  font-size: 0.92em;
+  line-height: 1;
+  text-shadow: 0 1px 0 color-mix(in srgb, var(--paper) 72%, transparent);
+  transform: translateY(-0.03em);
+}
+
 /* ---------- 7. 正文排版 ---------- */
 .vp-doc {
   font-size: 16px;
@@ -527,5 +565,162 @@ body::after {
 @media (max-width: 960px) {
   .VPSidebar {
     background: var(--paper);
+  }
+}
+
+/* ---------- 14. 文章阅读状态：已读 + 星标 ---------- */
+.reading-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px 14px;
+  flex-wrap: wrap;
+  min-height: 54px;
+  margin: 0 0 26px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--seal) 15%, var(--line));
+  border-radius: 7px;
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--seal) 4%, transparent), transparent 38%),
+    color-mix(in srgb, var(--paper-2) 76%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--paper-3) 80%, transparent);
+}
+
+/* 一枚小「阅」印，把阅读操作和站点的朱印视觉连起来 */
+.reading-actions::before {
+  content: '阅';
+  display: grid;
+  flex: 0 0 30px;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid color-mix(in srgb, var(--seal-3) 72%, transparent);
+  border-radius: 3px;
+  background: var(--seal);
+  color: #fffaf0;
+  font-family: var(--font-kai);
+  font-size: 17px;
+  line-height: 1;
+  box-shadow: inset 0 0 0 1px rgba(255, 250, 240, 0.2);
+  transform: rotate(-2deg);
+}
+
+.reading-actions__buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.reading-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 6px 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--paper-3) 90%, transparent);
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--ink) 5%, transparent);
+  transition: border-color 0.18s, background-color 0.18s, color 0.18s, transform 0.18s, box-shadow 0.18s;
+}
+
+.reading-action:hover {
+  color: var(--ink);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+.reading-action--read:hover {
+  border-color: color-mix(in srgb, var(--vp-c-success-1) 52%, var(--line));
+}
+
+.reading-action--star:hover {
+  border-color: color-mix(in srgb, var(--seal) 58%, var(--line));
+  color: var(--seal);
+}
+
+.reading-action:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.reading-action:focus-visible {
+  outline: 2px solid var(--seal);
+  outline-offset: 2px;
+}
+
+.reading-action__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  font-family: system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1;
+  text-align: center;
+  transition: transform 0.18s, background-color 0.18s, color 0.18s;
+}
+
+.reading-action--read.is-active {
+  border-color: color-mix(in srgb, var(--vp-c-success-1) 48%, var(--line));
+  background: var(--vp-c-success-soft);
+  color: var(--vp-c-success-1);
+  font-weight: 600;
+}
+
+.reading-action--read.is-active .reading-action__icon {
+  background: var(--vp-c-success-1);
+  color: #fff;
+  font-size: 12px;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--vp-c-success-1) 30%, transparent);
+}
+
+.reading-action--star.is-active {
+  border-color: color-mix(in srgb, var(--seal) 52%, var(--line));
+  background: var(--vp-c-brand-soft);
+  color: var(--seal);
+  font-weight: 600;
+}
+
+.reading-action--star.is-active .reading-action__icon {
+  color: var(--seal);
+  transform: scale(1.08) rotate(-4deg);
+}
+
+.reading-actions__storage {
+  margin-left: auto;
+  color: var(--ink-3);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+
+.reading-actions__feedback {
+  min-width: 7em;
+  color: var(--seal);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: right;
+}
+
+@media (max-width: 640px) {
+  .reading-actions {
+    align-items: flex-start;
+    gap: 8px 10px;
+    margin-bottom: 18px;
+  }
+
+  .reading-actions__storage {
+    width: 100%;
+    margin-left: 2px;
+  }
+
+  .reading-actions__feedback {
+    margin-left: auto;
   }
 }
